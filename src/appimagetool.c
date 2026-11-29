@@ -657,9 +657,11 @@ main (int argc, char *argv[])
     if(! no_appstream)
         if(! g_find_program_in_path ("appstreamcli"))
             g_print("WARNING: appstreamcli command is missing, please install it if you want to use AppStream metadata\n");
-    if(! g_find_program_in_path ("gpg2") && ! g_find_program_in_path ("gpg"))
+    /* gpg and sha256sum serve signing alone, which --sign asks for, so a run
+     * that signs nothing does not look for them. */
+    if(sign && ! g_find_program_in_path ("gpg2") && ! g_find_program_in_path ("gpg"))
         g_print("WARNING: gpg2 or gpg command is missing, please install it if you want to create digital signatures\n");
-    if(! g_find_program_in_path ("sha256sum") && ! g_find_program_in_path ("shasum"))
+    if(sign && ! g_find_program_in_path ("sha256sum") && ! g_find_program_in_path ("shasum"))
         g_print("WARNING: sha256sum or shasum command is missing, please install it if you want to create digital signatures\n");
     
     if(!&remaining_args[0])
