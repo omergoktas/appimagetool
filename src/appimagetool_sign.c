@@ -334,11 +334,7 @@ bool sign_appimage(char* appimage_filename, char* key_id, bool verbose) {
         }
 
         if (engine_info == NULL) {
-            fprintf(
-                stderr,
-                "[sign] could not detect gpg version for an unknown reason (engine name: %s)\n",
-                gpgme_get_protocol_name(engine_info->protocol)
-            );
+            fprintf(stderr, "[sign] could not find a usable gpg2 or gpg command, please make sure it is installed\n");
             exit(1);
         }
 
